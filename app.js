@@ -2,7 +2,7 @@
 
 let PORTFOLIO_DATA = null;
 let DATA = null;
-let currentPage = 'home';
+let currentPage = 'home'; 
 let currentLang = 'en';
 let terminalVisible = true;
 let sidebarVisible = true;
