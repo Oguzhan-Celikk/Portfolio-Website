@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alex Mercer — Full-Stack Developer & UI Architect portfolio. Projects, skills, articles, and contact." />
+  <title>Alex Mercer — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ─── TITLE BAR ─────────────────────────────────────────── -->
+  <div id="title-bar">
+    <div class="title-bar-controls">
+      <span class="tb-btn tb-close"></span>
+      <span class="tb-btn tb-minimize"></span>
+      <span class="tb-btn tb-maximize"></span>
+    </div>
+    <div class="title-bar-center">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="VSCode" class="title-icon" />
+      <span id="title-text">portfolio.code-workspace — Visual Studio Code</span>
+    </div>
+    <div class="title-bar-right"></div>
+  </div>
+
+  <!-- ─── MENU BAR ─────────────────────────────────────────── -->
+  <div id="menu-bar">
+    <div class="menu-dropdown-wrapper">
+      <span class="menu-item" onclick="toggleFileMenu(event)" data-i18n="menu-file">File</span>
+      <div id="file-menu-dropdown" class="menu-dropdown" style="display:none;">
+        <div class="menu-dropdown-item" onclick="fileMenuAction('new-message')" data-i18n="menu-new-message">New Message</div>
+        <div class="menu-dropdown-item" onclick="fileMenuAction('download-cv')" data-i18n="menu-download-cv">Download CV</div>
+        <div class="menu-dropdown-divider"></div>
+        <div class="menu-dropdown-item has-submenu" onclick="toggleSubmenu(event, 'lang-submenu')">
+          <span data-i18n="menu-preferences">Preferences</span> <span class="submenu-arrow">▶</span>
+          <div id="lang-submenu" class="menu-submenu" style="display:none;">
+            <div class="menu-dropdown-item" onclick="fileMenuAction('lang-tr', event)" data-i18n="menu-lang-tr">Language: TR</div>
+            <div class="menu-dropdown-item" onclick="fileMenuAction('lang-eng', event)" data-i18n="menu-lang-eng">Language: ENG</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-dropdown-wrapper">
+      <span class="menu-item" onclick="toggleEditMenu(event)" data-i18n="menu-edit">Edit</span>
+      <div id="edit-menu-dropdown" class="menu-dropdown" style="display:none;">
+        <div class="menu-dropdown-item has-submenu" onclick="toggleSubmenu(event, 'theme-submenu')">
+          <span data-i18n="menu-change-theme">🎨 Change Theme</span> <span class="submenu-arrow">▶</span>
+          <div id="theme-submenu" class="menu-submenu" style="display:none;">
+            <div class="menu-dropdown-item theme-opt" onclick="setTheme('dark', event)">● Dark (Default)</div>
+            <div class="menu-dropdown-item theme-opt" onclick="setTheme('light', event)">● Light</div>
+            <div class="menu-dropdown-item theme-opt" onclick="setTheme('monokai', event)">● Monokai</div>
+            <div class="menu-dropdown-item theme-opt" onclick="setTheme('dracula', event)">● Dracula</div>
+            <div class="menu-dropdown-item theme-opt" onclick="setTheme('solarized', event)">● Solarized Dark</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-dropdown-wrapper">
+      <span class="menu-item" onclick="toggleSelectionMenu(event)" data-i18n="menu-selection">Selection</span>
+      <div id="selection-menu-dropdown" class="menu-dropdown" style="display:none;">
+        <div class="menu-dropdown-item" onclick="selectionMenuAction('all-projects')">
+          <span data-i18n="menu-select-projects">🗳️ Select All Projects</span>
+        </div>
+        <div class="menu-dropdown-item" onclick="selectionMenuAction('highlight-skills')">
+          <span data-i18n="menu-highlight-skills">⚡ Highlight Skills</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-dropdown-wrapper">
+      <span class="menu-item" onclick="toggleViewMenu(event)" data-i18n="menu-view">View</span>
+      <div id="view-menu-dropdown" class="menu-dropdown" style="display:none;">
+        <div class="menu-dropdown-item" onclick="viewMenuAction('sidebar')">
+          <span data-i18n="menu-toggle-sidebar">🗂️ Toggle Side Bar</span>
+          <span class="menu-shortcut">Ctrl+B</span>
+        </div>
+        <div class="menu-dropdown-item" onclick="viewMenuAction('terminal')">
+          <span data-i18n="menu-toggle-terminal">⌨️ Toggle Terminal</span>
+          <span class="menu-shortcut">Ctrl+`</span>
+        </div>
+        <div class="menu-dropdown-item" onclick="viewMenuAction('minimap')">
+          <span data-i18n="menu-toggle-minimap">🗺️ Toggle Minimap</span>
+        </div>
+        <div class="menu-dropdown-item" onclick="viewMenuAction('actbar')">
+          <span data-i18n="menu-toggle-actbar">📌 Toggle Activity Bar</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-dropdown-wrapper">
+      <span class="menu-item" onclick="toggleGoMenu(event)" data-i18n="menu-go">Go</span>
+      <div id="go-menu-dropdown" class="menu-dropdown" style="display:none;">
+        <div class="menu-dropdown-item" onclick="openGoToFile()">
+          <span data-i18n="menu-go-to-file">🔍 Go to File…</span>
+          <span class="menu-shortcut">Ctrl+P</span>
+        </div>
+        <div class="menu-dropdown-divider"></div>
+        <div class="menu-dropdown-item" onclick="goMenuNav('home')">
+          <span class="file-icon ts sm" style="margin-right:6px"></span>Home.tsx
+        </div>
+        <div class="menu-dropdown-item" onclick="goMenuNav('projects')">
+          <span class="file-icon ts sm" style="margin-right:6px"></span>Projects.tsx
+        </div>
+        <div class="menu-dropdown-item" onclick="goMenuNav('tech')">
+          <span class="file-icon json sm" style="margin-right:6px"></span>Tech.json
+        </div>
+        <div class="menu-dropdown-item" onclick="goMenuNav('articles')">
+          <span class="file-icon md sm" style="margin-right:6px"></span>Articles.md
+        </div>
+        <div class="menu-dropdown-item" onclick="goMenuNav('contact')">
+          <span class="file-icon ts sm" style="margin-right:6px"></span>Contact.tsx
+        </div>
+      </div>
+    </div>
+    <div class="menu-dropdown-wrapper">
+      <span class="menu-item" onclick="toggleRunMenu(event)" data-i18n="menu-run">Run</span>
+      <div id="run-menu-dropdown" class="menu-dropdown" style="display:none;">
+        <div class="menu-dropdown-item" onclick="runMenuAction('portfolio')">
+          <span data-i18n="menu-run-portfolio">▶ Run Portfolio</span>
+          <span class="menu-shortcut">F5</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-dropdown-wrapper">
+      <span class="menu-item" onclick="toggleTerminalMenu(event)" data-i18n="menu-terminal">Terminal</span>
+      <div id="terminal-menu-dropdown" class="menu-dropdown" style="display:none;">
+        <div class="menu-dropdown-item" onclick="terminalMenuAction('new')">
+          <span data-i18n="menu-new-terminal">➕ New Terminal</span>
+          <span class="menu-shortcut">Ctrl+Shift+`</span>
+        </div>
+        <div class="menu-dropdown-item" onclick="terminalMenuAction('split')">
+          <span data-i18n="menu-split-terminal">⧄ Split Terminal</span>
+          <span class="menu-shortcut">Ctrl+Shift+5</span>
+        </div>
+        <div class="menu-dropdown-item" onclick="terminalMenuAction('close-split')">
+          <span data-i18n="menu-close-split">✖ Close Split</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-dropdown-wrapper">
+      <span class="menu-item" onclick="toggleHelpMenu(event)" data-i18n="menu-help">Help</span>
+      <div id="help-menu-dropdown" class="menu-dropdown" style="display:none;">
+        <div class="menu-dropdown-item" onclick="helpMenuAction('about')">
+          <span data-i18n="menu-about-me">👤 About Me</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── GO TO FILE MODAL ──────────────────────────────────────────── -->
+  <div id="goto-overlay" onclick="closeGoToFile()" style="display:none">
+    <div id="goto-modal" onclick="event.stopPropagation()">
+      <div id="goto-header">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="goto-input" type="text" placeholder="Go to file…" oninput="filterGoToFile(this.value)" onkeydown="handleGotoKey(event)" autocomplete="off" />
+      </div>
+      <div id="goto-results"></div>
+    </div>
+  </div>
+
+  <!-- ─── MAIN LAYOUT ───────────────────────────────────────── -->
+  <div id="workbench">
+
+    <!-- ACTIVITY BAR -->
+    <nav id="activity-bar" aria-label="Activity Bar">
+      <button class="activity-btn active" id="act-explorer" title="Explorer" onclick="toggleSidebar('explorer')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h7l2 2h9v11H3z"/></svg>
+      </button>
+      <button class="activity-btn" id="act-search" title="Search" onclick="toggleSidebar('search')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="activity-btn" id="act-git" title="Source Control" onclick="toggleSidebar('git')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8M8 12h8"/></svg>
+      </button>
+      <button class="activity-btn" id="act-extensions" title="Extensions" onclick="toggleSidebar('extensions')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.5 11.5L12.5 3.5L10 6l2.5 2.5L6 15l-2.5-2.5L1 15l8 8 2.5-2.5L9 18l6.5-6.5 2.5 2.5z"/></svg>
+      </button>
+      <div class="activity-spacer"></div>
+      <button class="activity-btn" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+      <!-- Explorer Panel -->
+      <div id="panel-explorer" class="sidebar-panel active">
+        <div class="sidebar-header" data-i18n="sidebar-explorer">EXPLORER</div>
+        <div class="sidebar-section">
+          <div class="section-title open" onclick="toggleSection(this)">
+            <span class="chevron">▾</span> <span data-i18n="sidebar-portfolio">PORTFOLIO</span>
+          </div>
+          <div class="section-body">
+            <div class="file-item active" data-page="home" onclick="openTab('home')">
+              <span class="file-icon ts"></span>Home.tsx
+            </div>
+            <div class="file-item" data-page="projects" onclick="openTab('projects')">
+              <span class="file-icon ts"></span>Projects.tsx
+            </div>
+            <div class="file-item" data-page="tech" onclick="openTab('tech')">
+              <span class="file-icon json"></span>Tech.json
+            </div>
+            <div class="file-item" data-page="articles" onclick="openTab('articles')">
+              <span class="file-icon md"></span>Articles.md
+            </div>
+            <div class="file-item" data-page="contact" onclick="openTab('contact')">
+              <span class="file-icon ts"></span>Contact.tsx
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <div class="section-title" onclick="toggleSection(this)">
+            <span class="chevron">▾</span> <span data-i18n="sidebar-node-modules">NODE_MODULES</span>
+          </div>
+          <div class="section-body" style="display:none">
+            <div class="file-item dimmed"><span class="file-icon ts"></span>react@18.3.1</div>
+            <div class="file-item dimmed"><span class="file-icon ts"></span>typescript@5.4.0</div>
+            <div class="file-item dimmed"><span class="file-icon ts"></span>vite@5.2.0</div>
+            <div class="file-item dimmed"><span class="file-icon json"></span>next@14.2.1</div>
+            <div class="file-item dimmed"><span class="file-icon md"></span>lodash@4.17.21</div>
+          </div>
+        </div>
+        <div class="sidebar-section">
+          <div class="section-title" onclick="toggleSection(this)">
+            <span class="chevron">▾</span> <span data-i18n="sidebar-config-files">CONFIG FILES</span>
+          </div>
+          <div class="section-body" style="display:none">
+            <div class="file-item dimmed"><span class="file-icon json"></span>package.json</div>
+            <div class="file-item dimmed"><span class="file-icon json"></span>tsconfig.json</div>
+            <div class="file-item dimmed"><span class="file-icon json"></span>vite.config.ts</div>
+            <div class="file-item dimmed"><span class="file-icon md"></span>README.md</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Panel -->
+      <div id="panel-search" class="sidebar-panel">
+        <div class="sidebar-header" data-i18n="sidebar-search">SEARCH</div>
+        <div style="padding:12px;">
+          <input type="text" placeholder="Search portfolio…" class="sidebar-search-input" id="search-input" oninput="handleSearch(this.value)" />
+        </div>
+        <div id="search-results" style="padding:0 12px;font-size:12px;color:var(--clr-comment);">Type to search…</div>
+      </div>
+
+      <!-- Git Panel -->
+      <div id="panel-git" class="sidebar-panel">
+        <div class="sidebar-header" data-i18n="sidebar-git">SOURCE CONTROL</div>
+        <div class="sidebar-git-info">
+          <div class="git-branch">⎇ &nbsp;main</div>
+          <div class="git-commit"><span data-i18n="git-last-commit">Last commit:</span> <span class="clr-green" data-i18n="git-feat">feat: update portfolio data</span></div>
+          <div class="git-commit"><span data-i18n="git-author">Author:</span> <span class="clr-blue">Alex Mercer &lt;alex@dev.io&gt;</span></div>
+          <div class="git-commit"><span data-i18n="git-hash">Hash:</span> <span class="clr-yellow">a3f92c1</span></div>
+          <hr class="git-divider"/>
+          <div class="git-section-title" data-i18n="git-changes">CHANGES</div>
+          <div class="git-file"><span class="git-status M">M</span> data/portfolio.json</div>
+          <div class="git-file"><span class="git-status U">U</span> src/pages/Contact.tsx</div>
+        </div>
+      </div>
+
+      <!-- Extensions Panel -->
+      <div id="panel-extensions" class="sidebar-panel">
+        <div class="sidebar-header" data-i18n="sidebar-extensions">EXTENSIONS</div>
+        <div class="ext-list">
+          <div class="ext-item"><span class="ext-icon">🦋</span><div><div class="ext-name">Prettier</div><div class="ext-author">Prettier</div></div></div>
+          <div class="ext-item"><span class="ext-icon">🔴</span><div><div class="ext-name">ESLint</div><div class="ext-author">Microsoft</div></div></div>
+          <div class="ext-item"><span class="ext-icon">🔵</span><div><div class="ext-name">GitLens</div><div class="ext-author">GitKraken</div></div></div>
+          <div class="ext-item"><span class="ext-icon">🟣</span><div><div class="ext-name">Tailwind CSS IntelliSense</div><div class="ext-author">Tailwind Labs</div></div></div>
+          <div class="ext-item"><span class="ext-icon">🟡</span><div><div class="ext-name">Todo Tree</div><div class="ext-author">Gruntfuggly</div></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- EDITOR AREA -->
+    <main id="editor-area">
+      <!-- TABS -->
+      <div id="tab-bar">
+        <div class="tab active" id="tab-home" data-page="home" onclick="openTab('home')">
+          <span class="file-icon ts sm"></span>Home.tsx <button class="tab-close" onclick="event.stopPropagation();closeTab('home')">×</button>
+        </div>
+        <div class="tab" id="tab-projects" data-page="projects" onclick="openTab('projects')">
+          <span class="file-icon ts sm"></span>Projects.tsx <button class="tab-close" onclick="event.stopPropagation();closeTab('projects')">×</button>
+        </div>
+        <div class="tab" id="tab-tech" data-page="tech" onclick="openTab('tech')">
+          <span class="file-icon json sm"></span>Tech.json <button class="tab-close" onclick="event.stopPropagation();closeTab('tech')">×</button>
+        </div>
+        <div class="tab" id="tab-articles" data-page="articles" onclick="openTab('articles')">
+          <span class="file-icon md sm"></span>Articles.md <button class="tab-close" onclick="event.stopPropagation();closeTab('articles')">×</button>
+        </div>
+        <div class="tab" id="tab-contact" data-page="contact" onclick="openTab('contact')">
+          <span class="file-icon ts sm"></span>Contact.tsx <button class="tab-close" onclick="event.stopPropagation();closeTab('contact')">×</button>
+        </div>
+      </div>
+
+      <!-- BREADCRUMB -->
+      <div id="breadcrumb">
+        <span class="bc-item">src</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item">pages</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item active" id="bc-file">Home.tsx</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item" id="bc-symbol">export default HomeSection</span>
+      </div>
+
+      <!-- EDITOR + MINIMAP wrapper -->
+      <div id="editor-content-wrap">
+        <!-- LINE NUMBERS + CONTENT -->
+        <div id="editor-scroll-area">
+          <div id="line-numbers" aria-hidden="true"></div>
+          <div id="editor-content">
+            <!-- Pages rendered by JS -->
+            <section id="page-home"     class="page active"></section>
+            <section id="page-projects" class="page"></section>
+            <section id="page-tech"     class="page"></section>
+            <section id="page-articles" class="page"></section>
+            <section id="page-contact"  class="page"></section>
+          </div>
+        </div>
+        <!-- MINIMAP -->
+        <div id="minimap" aria-hidden="true" onclick="minimapClick(event)">
+          <canvas id="minimap-canvas" width="80" height="600"></canvas>
+          <div id="minimap-viewport"></div>
+          <div id="minimap-sections"></div>
+        </div>
+      </div>
+
+      <!-- TERMINAL PANEL -->
+      <div id="terminal-panel">
+        <div id="terminal-resize-handle" title="Drag to resize"></div>
+        <div id="terminal-tab-bar">
+          <span class="term-tab active" data-i18n="term-terminal" onclick="switchTermTab('terminal')">TERMINAL</span>
+          <span class="term-tab" data-i18n="term-output" onclick="switchTermTab('output')">OUTPUT</span>
+          <span class="term-tab problems-tab" data-i18n="term-problems" onclick="switchTermTab('problems')">PROBLEMS <span class="problems-badge">1</span></span>
+          <span class="term-tab" data-i18n="term-debug" onclick="switchTermTab('debug')">DEBUG CONSOLE</span>
+          <div class="term-actions">
+            <button class="term-btn" onclick="terminalMenuAction('split')" title="Split Terminal">⧄</button>
+            <button class="term-btn" onclick="terminalMenuAction('close-split')" title="Close Split" id="btn-close-split" style="display:none">✕</button>
+            <button class="term-btn" onclick="toggleTerminal()" title="Toggle Terminal">&#8963;`</button>
+            <button class="term-btn" onclick="clearTerminal()" title="Clear">⊘</button>
+          </div>
+        </div>
+
+        <!-- ── TERMINAL tab ── -->
+        <div id="term-panel-terminal" class="term-panel-body">
+          <div id="terminal-body">
+            <div id="terminal-lines"></div>
+          </div>
+          <div id="terminal-split" style="display:none">
+            <div id="split-left" class="split-pane">
+              <div class="split-pane-header"><span>🖥️ bash &mdash; Backend Server</span></div>
+              <div class="split-pane-body" id="split-log-lines"></div>
+            </div>
+            <div class="split-divider"></div>
+            <div id="split-right" class="split-pane">
+              <div class="split-pane-header"><span>✏️ User Input</span></div>
+              <div class="split-pane-body" id="split-input-lines"></div>
+              <div class="split-input-row">
+                <span class="prompt-user" style="font-size:12px">alex@portfolio</span>
+                <span class="prompt-dollar" style="font-size:12px">$</span>
+                <input id="split-cmd-input" class="split-cmd" placeholder="Enter command…" onkeydown="handleSplitCmd(event)" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+          <div class="terminal-prompt-row" id="terminal-prompt-row">
+            <span class="prompt-user">alex@portfolio</span><span class="prompt-sep">:</span><span class="prompt-dir">~/portfolio</span><span class="prompt-dollar">$</span>
+            <input id="terminal-cmd-input" class="terminal-cmd-input" placeholder="type a command… (try: help)" onkeydown="handleTermCmd(event)" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+
+        <!-- ── OUTPUT tab ── -->
+        <div id="term-panel-output" class="term-panel-body" style="display:none">
+          <div id="output-lines"></div>
+        </div>
+
+        <!-- ── PROBLEMS tab ── -->
+        <div id="term-panel-problems" class="term-panel-body" style="display:none">
+          <div id="problems-lines"></div>
+        </div>
+
+        <!-- ── DEBUG CONSOLE tab ── -->
+        <div id="term-panel-debug" class="term-panel-body" style="display:none">
+          <div id="debug-lines"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ─── STATUS BAR ─────────────────────────────────────────── -->
+  <div id="status-bar">
+    <div class="status-left">
+      <span class="status-item git">⎇ main</span>
+      <span class="status-item">✓ 0 &nbsp;⚠ 0</span>
+    </div>
+    <div class="status-right">
+      <span class="status-item" id="sb-line">Ln 1, Col 1</span>
+      <span class="status-item">UTF-8</span>
+      <span class="status-item">TypeScript React</span>
+      <span class="status-item">Prettier</span>
+      <span class="status-item clickable" onclick="toggleTerminal()">⌲ <span data-i18n="sb-terminal">Terminal</span></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

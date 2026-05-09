@@ -1,0 +1,416 @@
+{
+  "en": {
+    "meta": {
+      "name": "Oğuzhan Çelik",
+      "role": "Computer Engineering Student",
+      "avatar": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/me.png?raw=true",
+      "location": "Istanbul, Turkey",
+      "email": "oguzhan.ccelik0@gmail.com",
+      "bio": "Computer Engineering student passionate about backend development, database design, and data science. I specialize in building secure, scalable architectures and optimized database schemas using the .NET ecosystem and SQL Server.",
+      "tagline": "Live a little, code a lot.",
+      "yearsOfExperience": 3.5,
+      "openToWork": true
+    },
+    "social": [
+      {
+        "platform": "GitHub",
+        "url": "https://github.com/Oguzhan-Celikk",
+        "icon": "github"
+      },
+      {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/in/oguzhan-celik0",
+        "icon": "linkedin"
+      },
+      {
+        "platform": "Kaggle",
+        "url": "https://www.kaggle.com/oguzhancelik0",
+        "icon": "kaggle"
+      }
+    ],
+    "projects": [
+      {
+        "id": 1,
+        "title": "LogiSmart - Enterprise Logistics System",
+        "description": "A comprehensive logistics and fleet management solution built with Clean Architecture. Features role-based access control, real-time shipment tracking, vehicle maintenance scheduling, and a React 19 SPA frontend.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/LogiSmart.png?raw=true",
+        "tags": [
+          ".NET 9",
+          "React 19",
+          "SQL Server",
+          "EF Core",
+          "Clean Architecture"
+        ],
+        "status": "Open Source",
+        "github": "https://github.com/Oguzhan-Celikk/LogiSmart",
+        "demo": null,
+        "year": 2026
+      },
+      {
+        "id": 2,
+        "title": "Smart Social Assistance System",
+        "description": "An end-to-end management platform featuring advanced SQL constraints, centralized business logic via Web API, and MVC-based dashboards with JWT authentication and fraud detection algorithms.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/Smart%20Social%20Assistance%20Card%20Management%20System.png?raw=true",
+        "tags": [
+          ".NET 9.0",
+          "SQL Server",
+          "Web API",
+          "MVC",
+          "JWT"
+        ],
+        "status": "Open Source",
+        "github": "https://github.com/Oguzhan-Celikk/Smart_Social_Assistance_Card_Management_System",
+        "demo": null,
+        "year": 2025
+      },
+      {
+        "id": 3,
+        "title": "IoT Early Warning System: Bosphorus",
+        "description": "A predictive water level and turbidity classification system utilizing Random Forest models. Integrated with a FastAPI asynchronous backend and a full end-to-end automated ML pipeline.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/IOT%20Early%20Warning%20System.png?raw=true",
+        "tags": [
+          "Python",
+          "FastAPI",
+          "Machine Learning",
+          "Random Forest"
+        ],
+        "status": "Open Source",
+        "github": "https://github.com/Oguzhan-Celikk/IoT_Early_Warning_System_Bosphorus_Case_Study",
+        "demo": null,
+        "year": 2026
+      },
+      {
+        "id": 4,
+        "title": "Large Scale Fish Classification",
+        "description": "Deep learning image classification model designed with a Sequential CNN architecture. Utilizes TensorFlow, Keras, and data augmentation to accurately classify fish species from complex datasets.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/Fish%20Image%20Classification.png?raw=true",
+        "tags": [
+          "Python",
+          "TensorFlow",
+          "Keras",
+          "CNN"
+        ],
+        "status": "Open Source",
+        "github": "https://github.com/Oguzhan-Celikk/Fish-Image-Classification",
+        "demo": null,
+        "year": 2024
+      },
+      {
+        "id": 5,
+        "title": "WiFi Controller",
+        "description": "A local network management tool with ARP spoofing capabilities. Monitors network traffic, detects OS using Nmap, and allows users to temporarily block or restore internet access.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/WifiController.png?raw=true",
+        "tags": [
+          "Python",
+          "Scapy",
+          "Nmap",
+          "Networking",
+          "CustomTkinter"
+        ],
+        "status": "Open Source",
+        "github": "https://github.com/Oguzhan-Celikk/WiFi-Controller",
+        "demo": null,
+        "year": 2026
+      },
+      {
+        "id": 6,
+        "title": "Interactive Navigation Website",
+        "description": "A front-end navigation portal featuring categorized bookmarks, integrated Google search functionality, and interactive CSS/JS visual animations including a dynamic Pacman effect.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/Navigation%20Website.png?raw=true",
+        "tags": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Frontend"
+        ],
+        "status": "Archived",
+        "github": "https://github.com/Oguzhan-Celikk/Navigation-Website",
+        "demo": null,
+        "year": 2025
+      },
+      {
+        "id": 7,
+        "title": "Smart Mirror - Gesture & Voice Controlled Assistant",
+        "description": "An advanced AI-driven bedroom assistant powered by Raspberry Pi 5. It features a touchless interface using MediaPipe for real-time hand gesture tracking and Picovoice for privacy-focused offline voice activation, eliminating the need for physical contact.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/Smart%20Mirror.png?raw=true",
+        "tags": [
+          "Raspberry Pi 5",
+          "MediaPipe",
+          "Python",
+          "MagicMirror²",
+          "Edge AI"
+        ],
+        "status": "In Production",
+        "github": "https://github.com/Oguzhan-Celikk/Akilli_Ayna",
+        "demo": null,
+        "year": 2026
+      }
+    ],
+    "skills": {
+      "Languages": {
+        "SQL": 92,
+        "C#": 76,
+        "Python": 85,
+        "JavaScript": 57,
+        "HTML5 / CSS3": 85
+      },
+      "Backend & API": {
+        ".NET 9 / Core Web API": 90,
+        "FastAPI": 82,
+        "JWT Authentication": 85,
+        "Clean Architecture": 88,
+        "RESTful API Design": 90
+      },
+      "Frontend": {
+        "ASP.NET Core MVC": 85,
+        "Responsive Design": 82,
+        "Bootstrap": 80
+      },
+      "Data & AI": {
+        "Database Modeling": 92,
+        "Machine Learning (RF/MLP)": 80,
+        "Deep Learning (CNN)": 78,
+        "OpenCV": 75,
+        "MSSQL": 92
+      },
+      "Tools & Practices": {
+        "Git & GitHub": 90,
+        "Agile / Scrum": 85,
+        "Network Security (Scapy)": 78,
+        "Analytical Problem Solving": 95,
+        "Technical Documentation": 88
+      }
+    },
+    "articles": [
+      {
+        "id": 1,
+        "title": "IoT Early Warning System: Bosphorus Case Study",
+        "excerpt": "A comprehensive research on fluid monitoring using sensor fusion (LiDAR, Ultrasonic, IMU). Features a dual-stage ML architecture to maintain accuracy in high-turbidity water environments, deployed via a RESTful CRUD API.",
+        "date": "2026-02-6",
+        "readTime": 28,
+        "tags": [
+          "IoT",
+          "Machine Learning",
+          "FastAPI",
+          "Sensor Fusion",
+          "Research"
+        ],
+        "url": "https://raw.githubusercontent.com/Oguzhan-Celikk/portfolio-assets/main/IoT_Early_Warning_System__Bosphorus_Case_Study.pdf"
+      }
+    ],
+    "contact": {
+      "heading": "Let's Build Something Great",
+      "subheading": "Whether it's a freelance project, a full-time opportunity, or just a technical discussion — my inbox is always open.",
+      "email": "oguzhan.ccelik0@gmail.com",
+      "calendly": null,
+      "availableForFreelance": true
+    }
+  },
+  "tr": {
+    "meta": {
+      "name": "Oğuzhan Çelik",
+      "role": "Bilgisayar Mühendisliği Öğrencisi",
+      "avatar": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/me.png?raw=true",
+      "location": "İstanbul, Türkiye",
+      "email": "oguzhan.ccelik0@gmail.com",
+      "bio": "Backend geliştirme, veritabanı tasarımı ve veri bilimi konularına meraklı bir Bilgisayar Mühendisliği öğrencisiyim. .NET ekosistemi ve SQL Server kullanarak güvenli, ölçeklenebilir mimariler ve optimize edilmiş veritabanı şemaları oluşturma konusunda uzmanlaşıyorum.",
+      "tagline": "Biraz yaşa, çokça kodla.",
+      "yearsOfExperience": 3.5,
+      "openToWork": true
+    },
+    "social": [
+      {
+        "platform": "GitHub",
+        "url": "https://github.com/Oguzhan-Celikk",
+        "icon": "github"
+      },
+      {
+        "platform": "LinkedIn",
+        "url": "https://www.linkedin.com/in/oguzhan-celik0",
+        "icon": "linkedin"
+      },
+      {
+        "platform": "Kaggle",
+        "url": "https://www.kaggle.com/oguzhancelik0",
+        "icon": "kaggle"
+      }
+    ],
+    "projects": [
+      {
+        "id": 1,
+        "title": "LogiSmart - Kurumsal Lojistik Sistemi",
+        "description": "Clean Architecture prensipleriyle inşa edilmiş kapsamlı bir lojistik ve filo yönetim çözümü. Rol tabanlı erişim kontrolü (RBAC), gerçek zamanlı sevkiyat takibi, araç bakım planlaması ve React 19 ile geliştirilmiş bir SPA (Tek Sayfa Uygulaması) ön yüzü sunar.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/LogiSmart.png?raw=true",
+        "tags": [
+          ".NET 9",
+          "React 19",
+          "SQL Server",
+          "EF Core",
+          "Clean Architecture"
+        ],
+        "status": "Açık Kaynak",
+        "github": "https://github.com/Oguzhan-Celikk/LogiSmart",
+        "demo": null,
+        "year": 2026
+      },
+      {
+        "id": 2,
+        "title": "Akıllı Sosyal Yardım Sistemi",
+        "description": "Gelişmiş SQL kısıtlamaları, Web API üzerinden yönetilen merkezi iş mantığı ve JWT kimlik doğrulamalı MVC panelleri içeren; dolandırıcılık tespit algoritmalarıyla desteklenmiş uçtan uca bir yönetim platformu.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/Smart%20Social%20Assistance%20Card%20Management%20System.png?raw=true",
+        "tags": [
+          ".NET 9.0",
+          "SQL Server",
+          "Web API",
+          "MVC",
+          "JWT"
+        ],
+        "status": "Açık Kaynak",
+        "github": "https://github.com/Oguzhan-Celikk/Smart_Social_Assistance_Card_Management_System",
+        "demo": null,
+        "year": 2025
+      },
+      {
+        "id": 3,
+        "title": "IoT Erken Uyarı Sistemi: Bosphorus",
+        "description": "Random Forest modellerini kullanarak su seviyesi tahmini ve bulanıklık sınıflandırması yapan bir sistem. FastAPI asenkron backend ve uçtan uca otomatik makine öğrenmesi (ML) hattı ile entegre çalışır.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/IOT%20Early%20Warning%20System.png?raw=true",
+        "tags": [
+          "Python",
+          "FastAPI",
+          "Machine Learning",
+          "Random Forest"
+        ],
+        "status": "Açık Kaynak",
+        "github": "https://github.com/Oguzhan-Celikk/IoT_Early_Warning_System_Bosphorus_Case_Study",
+        "demo": null,
+        "year": 2026
+      },
+      {
+        "id": 4,
+        "title": "Büyük Ölçekli Balık Sınıflandırma",
+        "description": "Ardışık (Sequential) CNN mimarisi ile tasarlanmış derin öğrenme tabanlı görüntü sınıflandırma modeli. Karmaşık veri setlerindeki balık türlerini doğru sınıflandırmak için TensorFlow, Keras ve veri artırma (data augmentation) tekniklerini kullanır.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/Fish%20Image%20Classification.png?raw=true",
+        "tags": [
+          "Python",
+          "TensorFlow",
+          "Keras",
+          "CNN"
+        ],
+        "status": "Açık Kaynak",
+        "github": "https://github.com/Oguzhan-Celikk/Fish-Image-Classification",
+        "demo": null,
+        "year": 2024
+      },
+      {
+        "id": 5,
+        "title": "WiFi Kontrolcüsü",
+        "description": "ARP spoofing yeteneklerine sahip yerel ağ yönetim aracı. Ağ trafiğini izler, Nmap kullanarak işletim sistemi tespiti yapar ve ağdaki kullanıcıların internet erişimini geçici olarak engelleme veya geri yükleme işlevlerini sağlar.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/WifiController.png?raw=true",
+        "tags": [
+          "Python",
+          "Scapy",
+          "Nmap",
+          "Networking",
+          "CustomTkinter"
+        ],
+        "status": "Açık Kaynak",
+        "github": "https://github.com/Oguzhan-Celikk/WiFi-Controller",
+        "demo": null,
+        "year": 2026
+      },
+      {
+        "id": 6,
+        "title": "Etkileşimli Navigasyon Sitesi",
+        "description": "Kategorize edilmiş yer imleri, entegre Google arama işlevselliği ve dinamik Pacman efekti gibi etkileşimli CSS/JS görsel animasyonları içeren modern bir front-end navigasyon portalı.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/Navigation%20Website.png?raw=true",
+        "tags": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Frontend"
+        ],
+        "status": "Arşivlenmiş",
+        "github": "https://github.com/Oguzhan-Celikk/Navigation-Website",
+        "demo": null,
+        "year": 2025
+      },
+      {
+        "id": 7,
+        "title": "Akıllı Ayna - Jest ve Ses Kontrollü Asistan",
+        "description": "Raspberry Pi 5 üzerinde çalışan, AI tabanlı gelişmiş bir asistan. MediaPipe ile gerçek zamanlı el hareketi takibi ve gizlilik odaklı (offline) Picovoice sesli aktivasyon sayesinde fiziksel temas gerektirmeyen temassız bir arayüz sunar.",
+        "image": "https://github.com/Oguzhan-Celikk/portfolio-assets/blob/main/Smart%20Mirror.png?raw=true",
+        "tags": [
+          "Raspberry Pi 5",
+          "MediaPipe",
+          "Python",
+          "MagicMirror²",
+          "Edge AI"
+        ],
+        "status": "Üretimde",
+        "github": "https://github.com/Oguzhan-Celikk/Akilli_Ayna",
+        "demo": null,
+        "year": 2026
+      }
+    ],
+    "skills": {
+      "Programlama Dilleri": {
+        "SQL": 92,
+        "C#": 76,
+        "Python": 85,
+        "JavaScript": 57,
+        "HTML5 / CSS3": 85
+      },
+      "Backend ve API": {
+        ".NET 9 / Core Web API": 90,
+        "FastAPI": 82,
+        "JWT Kimlik Doğrulama": 85,
+        "Clean Architecture": 88,
+        "RESTful API Tasarımı": 90
+      },
+      "Frontend": {
+        "ASP.NET Core MVC": 85,
+        "Responsive Tasarım": 82,
+        "Bootstrap": 80
+      },
+      "Veri ve Yapay Zeka": {
+        "Veritabanı Modelleme": 92,
+        "Makine Öğrenmesi (RF/MLP)": 80,
+        "Derin Öğrenme (CNN)": 78,
+        "OpenCV": 75,
+        "MSSQL": 92
+      },
+      "Araçlar ve Yetkinlikler": {
+        "Git & GitHub": 90,
+        "Agile / Scrum": 85,
+        "Ağ Güvenliği (Scapy)": 78,
+        "Analitik Problem Çözme": 95,
+        "Teknik Dokümantasyon": 88
+      }
+    },
+    "articles": [
+      {
+        "id": 1,
+        "title": "IoT Erken Uyarı Sistemi: Boğaz Örnek Çalışması",
+        "excerpt": "Sensör füzyonu (LiDAR, Ultrasonik, IMU) kullanarak sıvı izleme üzerine kapsamlı bir araştırma. Yüksek bulanıklığa sahip su ortamlarında doğruluğu korumak için iki aşamalı bir ML mimarisi sunar ve bir RESTful CRUD API aracılığıyla dağıtılır.",
+        "date": "2026-02-6",
+        "readTime": 28,
+        "tags": [
+          "IoT",
+          "Makine Öğrenmesi",
+          "FastAPI",
+          "Sensör Füzyonu",
+          "Araştırma"
+        ],
+        "url": "https://raw.githubusercontent.com/Oguzhan-Celikk/portfolio-assets/main/IoT_Early_Warning_System__Bosphorus_Case_Study.pdf"
+      }
+    ],
+    "contact": {
+      "heading": "Birlikte Harika Şeyler İnşa Edelim",
+      "subheading": "İster freelance bir proje, ister tam zamanlı bir iş fırsatı, ister sadece teknik bir sohbet olsun; mesaj kutum her zaman açık.",
+      "email": "oguzhan.ccelik0@gmail.com",
+      "calendly": null,
+      "availableForFreelance": true
+    }
+  }
+}
